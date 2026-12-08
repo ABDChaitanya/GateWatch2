@@ -29,7 +29,7 @@ const routeLimitSchema = new mongoose.Schema({
     }
 },
 {
-    timeStamps:true
+    timestamps:true
 });
-routeLimitSchema.index({apiKey:1,method:1,pathPrefix},{unique:true});
+routeLimitSchema.index({apiKey:1,method:1,pathPrefix:1},{unique:true});
 module.exports = mongoose.model('RouteLimit',routeLimitSchema);
