@@ -3,7 +3,6 @@ const ApiKey = require('./../models/apiKeys');
 
 exports.createRouteLimit = async (req, res) => {
     try {
-        console.log(req.body);
         const { apiKey, method, pathPrefix, rateLimit, windowSeconds } = req.body;
         const methods = ["GET", "POST", "PUT", "PATCH", "DELETE", "*"];
         const normalizedmethodname = method?.toUpperCase();
@@ -49,6 +48,73 @@ exports.createRouteLimit = async (req, res) => {
         return res.status(500).json({
             success: false,
             message: "Internal error occured"
+        })
+    }
+}
+
+exports.getRouteLimits = async (req, res) => {
+    try {
+        const { id } = req.params;
+        const data = await RouterLimit.find({ apiKey: id });
+        if (!data) {
+            return res.status(400).json({
+                success: 'false',
+                message: 'No data found'
+            })
+        }
+        res.status(200).json({
+            status: 'success',
+            data
+        });
+    } catch (err) {
+        return res.status(500).json({
+            success: 'false',
+            message: 'Internal error 500'
+        })
+    }
+}
+
+exports.updateRouteLimit = async (req, res) => {
+    try {
+        const { routeLimitId } = req.params;
+        if (!routeLimitId) {
+            return res.status(400).json({
+                success: 'false',
+                message: 'Please provide the apiKeyId'
+            });
+        }
+        const data = await RouterLimit.findById(routeLimitId);
+        if (!data) {
+            return res.status(404).json({
+                success: false,
+                message: "Route limit not found"
+            });
+        }
+        const updates = {};
+        const { method, pathPrefix, rateLimit, windowSeconds } = req.body;
+        if (method!==undefined) {
+            updates.method = method;
+        }
+        if (pathPrefix!==undefined) {
+            updates.pathPrefix = pathPrefix;
+        }
+        if (rateLimit!==undefined) {
+            updates.rateLimit = rateLimit;
+        }
+        if (windowSeconds!==undefined) {
+            updates.windowSeconds = windowSeconds;
+        }
+        Object.assign(data, updates);
+        await data.save();
+        res.status(200).json({
+            status: 'success',
+            data
+        })
+
+    } catch (err) {
+        return res.status(500).json({
+            success: 'false',
+            message: 'Internal error occured'
         })
     }
 }

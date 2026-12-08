@@ -1,7 +1,9 @@
 const express = require('express');
 const { createProxyMiddleware } = require('http-proxy-middleware');
 const services = require('../config/services');
+// var restream =  require('./../server');
 const router = express.Router();
+// onProxyReq: restream,
 services.forEach((service) => {
     if (!service.url || !service.path || !service.upstreamPrefix) {
         throw new Error('Missing target for service: ' + service.name);

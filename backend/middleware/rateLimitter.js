@@ -23,7 +23,6 @@ const rateLimiter = async (req, res, next) => {
             WINDOW_SECONDS
         );
         const requestCount = Number(result[0]);
-        console.log(requestCount);
         const remainingTime = Number(result[1]);
         res.setHeader("X-RateLimit-Limit", RATE_LIMIT);
         res.setHeader("X-RateLimit-Remaining", Math.max(0,RATE_LIMIT - requestCount));
