@@ -60,15 +60,15 @@ app.use((req, res) => {
 
 const PORT = process.env.PORT || 4000;
 
-mongoose.connect(process.env.MONGO_URI.replace('<PASSWORD>', process.env.MONGO_PASSWORD)).then(() => {
-    console.log("Connected to MongoDB");
-    app.listen(PORT, () => {
-        console.log(`GAteWath API is running on port ${PORT}`);
-    })
-}).catch((err) => {
-    console.error("Error connecting to MongoDB:", err);
-    process.exit(1);
-});
+    mongoose.connect(process.env.MONGO_URI.replace('<PASSWORD>', process.env.MONGO_PASSWORD)).then(() => {
+        console.log("Connected to MongoDB");
+        app.listen(PORT, () => {
+            console.log(`GAteWath API is running on port ${PORT}`);
+        })
+    }).catch((err) => {
+        console.error("Error connecting to MongoDB:", err);
+        process.exit(1);
+    });
 
 const checkRedisConnection = async () => {
     try {

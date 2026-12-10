@@ -10,7 +10,7 @@ const routeRateLimiter = async (req, res, next) => {
                 message: 'You are not allowed to use that method'
             });
         }
-        if(routeLimit)
+        // if(routeLimit)
     } catch (err) {
         next(err);
     }
