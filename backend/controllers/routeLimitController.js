@@ -55,6 +55,12 @@ exports.createRouteLimit = async (req, res) => {
 exports.getRouteLimits = async (req, res) => {
     try {
         const { id } = req.params;
+        if(!id){
+            return res.status(400).json({
+                success:'false',
+                message:'Please provide the id.'
+            })
+        }
         const data = await RouterLimit.find({ apiKey: id });
         if (!data) {
             return res.status(400).json({
@@ -101,7 +107,7 @@ exports.updateRouteLimit = async (req, res) => {
         if (rateLimit!==undefined) {
             updates.rateLimit = rateLimit;
         }
-        if (windowSeconds!==undefined) {
+        if (windowSeconds!==undefined){
             updates.windowSeconds = windowSeconds;
         }
         Object.assign(data, updates);

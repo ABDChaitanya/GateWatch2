@@ -23,6 +23,7 @@ const createRouteLimit = require('./controllers/routeLimitController');
 const adminAuth = require('./middleware/adminAuth');
 const redis = require('./config/redis');
 const mongoose = require('mongoose');
+
 // app.get('/example1',(req,res)=>{
 //     console.log(req.body);
 //     return res.status(200).json({
@@ -35,6 +36,7 @@ const mongoose = require('mongoose');
 //         status:"success"
 //     })
 // })
+
 app.use(helmet());
 app.use(cors());
 app.use(express.json({ limit: '5mb' }));
@@ -55,6 +57,7 @@ app.use((req, res) => {
         message: "Route is not found"
     });
 });
+
 const PORT = process.env.PORT || 4000;
 
 mongoose.connect(process.env.MONGO_URI.replace('<PASSWORD>', process.env.MONGO_PASSWORD)).then(() => {
@@ -65,7 +68,8 @@ mongoose.connect(process.env.MONGO_URI.replace('<PASSWORD>', process.env.MONGO_P
 }).catch((err) => {
     console.error("Error connecting to MongoDB:", err);
     process.exit(1);
-})
+});
+
 const checkRedisConnection = async () => {
     try {
         await redis.ping();
