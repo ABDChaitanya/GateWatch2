@@ -23,6 +23,7 @@ const createRouteLimit = require('./controllers/routeLimitController');
 const adminAuth = require('./middleware/adminAuth');
 const redis = require('./config/redis');
 const mongoose = require('mongoose');
+const routeRateLimiter= require('./middleware/routeRateLimiter');
 
 // app.get('/example1',(req,res)=>{
 //     console.log(req.body);
@@ -49,7 +50,7 @@ app.get('/health', (req, res) => {
 
 app.use('/admin/api-keys', apiRouter);
 
-app.use(adminAuth, rateLimiter, proxyRouter);
+app.use(adminAuth, rateLimiter,routeRateLimiter, proxyRouter);
 
 app.use((req, res) => {
     res.status(404).json({

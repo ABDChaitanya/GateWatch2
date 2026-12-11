@@ -106,7 +106,7 @@ exports.updateApiKey = async (req,res)=>{
         const windowChanged = previousWindow!==apiKey.windowSeconds; 
         await apiKey.save();
         if(windowChanged){
-           await redis.delete(`ratelimit:${apiKey.id}`);
+           await redis.del(`ratelimit:${apiKey.id}`);
         }
         res.status(200).json({
             status:'success',
